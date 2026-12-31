@@ -1,0 +1,24 @@
+<link rel="stylesheet" href="{{ "css/album-carousel.css" | relURL }}">
+<section class="album-carousel" aria-label="quinze preferidos de dois mil e vinte e seis" aria-roledescription="carrossel">
+  <div class="album-carousel__track" tabindex="0" aria-label="álbuns, do décimo quinto ao primeiro">
+    {{ range $index, $album := .Page.Params.albums }}
+    <article class="album-carousel__slide" aria-label="posição {{ sub 15 $index }}" aria-roledescription="slide">
+      <div class="album-carousel__cover">
+        {{ with $album.cover }}
+        <img src="{{ . | relURL }}" alt="capa de {{ $album.artist }} - {{ $album.title }}" width="420" height="420" {{ if gt $index 0 }}loading="lazy"{{ end }} draggable="false">
+        {{ else }}
+        <span class="album-carousel__placeholder" aria-label="capa pendente">{{ sub 15 $index }}</span>
+        {{ end }}
+      </div>
+      <h2>{{ sub 15 $index }}. {{ with $album.link }}<a href="{{ . }}">{{ end }}{{ $album.artist }} - {{ $album.title }}{{ with $album.link }}</a>{{ end }}</h2>
+      <div class="album-carousel__comment">{{ $album.comment | markdownify }}</div>
+    </article>
+    {{ end }}
+  </div>
+  <div class="album-carousel__controls" hidden>
+    <button type="button" data-direction="-1" title="anterior" aria-label="álbum anterior">&#8592;</button>
+    <span class="album-carousel__position" aria-live="polite" aria-atomic="true">15 / 15</span>
+    <button type="button" data-direction="1" title="próximo" aria-label="próximo álbum">&#8594;</button>
+  </div>
+</section>
+<script src="{{ "js/album-carousel.js" | relURL }}" defer></script>
